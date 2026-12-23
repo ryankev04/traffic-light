@@ -62,7 +62,7 @@ int main(void)
                 if (count_time_run == limit - 1)
                 { 
                      count_time_run = 0; 
-                     // next stage logicmkf
+                     // next stage logic
                     switch (current_state)
                     {
                     case GREEN:
