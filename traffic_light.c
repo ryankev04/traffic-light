@@ -59,7 +59,7 @@ int main(void)
             // printing which state we are
                 printf("cycle %d  state %d  count %d  limit %d\n",i, current_state, count_time_run, limit);
                 // Comparator: has the current state lasted long enough? 
-                if (count_time_run == limit)
+                if (count_time_run == limit - 1)
                 { 
                      count_time_run = 0; 
                      // next stage logic
