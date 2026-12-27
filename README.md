@@ -27,6 +27,13 @@ stateDiagram-v2
 | `if` on the limit | Comparator |
 | Next-state switch | Next-state logic |
 
+## Design notes
+
+[FSM, K-maps and datapath (PDF)](docs/traffic_light_fsm_notes.pdf)
+
+First draft: the counter limits and mux control signals on pages 1 and 10
+are still being updated.
+
 ## Build and run
 
 ```
@@ -47,6 +54,8 @@ cycle 20  state 1  count 0  limit 50
 ## Status
 
 - [x] C model
-- [ ] Datapath and controller drawing
+- [x] FSM and K-maps
+- [x] Datapath drawing, first draft
+- [ ] Datapath drawing, final version
 - [ ] RTL design
 - [ ] Testbench and comparison with the C model
