@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module tick_gen #(parameter max_cnt = 999999)
 (
     input clk, rst, en, 
