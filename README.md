@@ -1,61 +1,72 @@
 # Traffic Light Controller
 
 A traffic light controller designed step by step, from a high-level
-C model to RTL. The C model is written first so that the hardware
-design can be checked against it later.
+C model to tested Verilog RTL.
 
 ## How it works
 
-One pass of the loop represents one clock cycle. A single counter is
-shared by all states and resets at every state change.
+The light waits in IDLE until `start` is pressed, then runs by itself.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> RED
-    RED --> GREEN: 20 cycles
-    GREEN --> YELLOW: 50 cycles
-    YELLOW --> RED: 20 cycles
+    [*] --> IDLE
+    IDLE --> GREEN: start
+    GREEN --> YELLOW: 50 s
+    YELLOW --> RED: 20 s
+    RED --> GREEN: 20 s
 ```
 
-## C model to hardware
+## Architecture
 
-| C code | Hardware |
+| Module | Job |
 |---|---|
-| `current_state` | State register |
-| `count_time_run` | Counter register |
-| `limit` switch | Multiplexer |
-| `if` on the limit | Comparator |
-| Next-state switch | Next-state logic |
+| `tick_generator.v` | One pulse per second from a 1 MHz clock |
+| `counter.v` | Counts seconds, signals when a state is done |
+| `fsm.v` | Moore FSM, controls the lamps |
+| `top.v` | Connects the three blocks |
+
+One counter (0 to 89) is shared by all states and restarts after RED.
 
 ## Design notes
 
 [FSM, K-maps and datapath (PDF)](docs/traffic_light_fsm_notes.pdf)
 
-First draft: the counter limits and mux control signals on pages 1 and 10
-are still being updated.
+## Run the simulation
 
-## Build and run
+Requires Icarus Verilog and GTKWave.
 
 ```
+cd verilog
+iverilog -g2012 -Wall -o top_sim tick_generator.v counter.v fsm.v top.v top_tb.v
+vvp top_sim
+gtkwave top.vcd
+```
+
+The testbench uses small limits, so one round takes 450 ns:
+
+```
+t=45000 state=01 y=001     GREEN
+t=295000 state=10 y=010    YELLOW
+t=395000 state=11 y=100    RED
+t=495000 state=01 y=001    GREEN
+```
+
+## C model
+
+```
+cd c_model
 gcc -Wall -Wextra traffic_light.c -o traffic_light
 ./traffic_light
 ```
 
-## Example output
-
-States: 0 = RED, 1 = GREEN, 2 = YELLOW
-
-```
-cycle 18  state 0  count 18  limit 20
-cycle 19  state 0  count 19  limit 20
-cycle 20  state 1  count 0  limit 50
-```
+The C model has the same light times, but starts in RED, has no IDLE
+state, and resets its counter at every state change.
 
 ## Status
 
 - [x] C model
-- [x] FSM and K-maps
-- [x] Datapath drawing, first draft
-- [ ] Datapath drawing, final version
-- [ ] RTL design
-- [ ] Testbench and comparison with the C model
+- [x] FSM, K-maps and datapath
+- [x] Verilog RTL
+- [x] Testbench for each module and for the full system
+- [ ] Comparison with the C model
+- [ ] VHDL version
