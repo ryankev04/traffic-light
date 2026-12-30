@@ -1,7 +1,0 @@
-v 4
-file . "tick_generator_tb.vhd" "6c1d162d5c4b4d214a67d9d5c90cb83579fcd325" "20261230215849.813":
-  entity tick_generator_tb at 1( 0) + 0 on 15;
-  architecture sim of tick_generator_tb at 8( 118) + 0 on 16;
-file . "tick_generator.vhd" "d60392a477a6ca16d450ca26d23efbeaa8d5540b" "20261230215849.797":
-  entity tick_gen at 1( 0) + 0 on 13;
-  architecture rtl of tick_gen at 17( 352) + 0 on 14;

@@ -1,3 +1,4 @@
 *.exe
 *sim
 *.vcd
+*.cf
